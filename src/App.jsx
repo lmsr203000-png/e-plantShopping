@@ -1,49 +1,28 @@
-
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ProductList from './ProductList';
-import './App.css';
 import AboutUs from './AboutUs';
+import './App.css';
 
-function App() {
-  
+export default function App() {
   const [showProductList, setShowProductList] = useState(false);
 
-  const handleGetStartedClick = () => {
-    setShowProductList(true);
-  };
-
-  const handleHomeClick = () => {
-    setShowProductList(false);
-  };
-
-  return (
-    <div className="app-container">
-      <div className={`landing-page ${showProductList ? 'fade-out' : ''}`}>
-        <div className="background-image"></div>
-        <div className="content">
-         <div className="landing_content">
-         <h1>Welcome To Paradise Nursery</h1>
-          <div className="divider"></div>
-          <p>Where Green Meets Serenity</p>
-         
-          <button className="get-started-button" onClick={handleGetStartedClick}>
-            Get Started
+  return showProductList ? (
+    <ProductList onHomeClick={() => setShowProductList(false)} />
+  ) : (
+    <main className="landing-page">
+      <div className="background-image" aria-hidden="true" />
+      <div className="landing-content">
+        <section className="landing-intro">
+          <p className="eyebrow">A little nature, every day</p>
+          <h1>Welcome to<br /><span>Paradise Nursery</span></h1>
+          <div className="divider" />
+          <p className="tagline">Where green meets serenity.</p>
+          <button className="get-started-button" onClick={() => setShowProductList(true)}>
+            Get Started <span aria-hidden="true">→</span>
           </button>
-         </div>
-          <div className="aboutus_container">
-          <AboutUs/>
-          </div>
-          </div>
-
+        </section>
+        <AboutUs />
       </div>
-      <div className={`product-list-container ${showProductList ? 'visible' : ''}`}>
-        <ProductList onHomeClick={handleHomeClick}/>
-      </div>
-    </div>
+    </main>
   );
 }
-
-export default App;
-
-
-
